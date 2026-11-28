@@ -2,15 +2,15 @@
 
 用同一组电商订单接口请求验证两个版本。在发布前检查 HTTP 状态、必填字段、字段类型和稳定的业务值。报告能定位到具体的 JSON 路径，保留基线与候选两份响应，区分阻断发布的差异、兼容变更和可忽略字段。
 
-[打开公开验收台](https://fate788.github.io/personal-blog/demos/apiregression/index.html) · [博客作品页](https://fate788.github.io/personal-blog/projects/apiregression/index.html)
+[打开公开验收台](https://fate788.github.io/personal-blog/demos/apiregression/index.html?v=1.1) · [打开金额断言](https://fate788.github.io/personal-blog/demos/apiregression/index.html?v=1.1&candidate=candidate-a&case=order-detail&path=%24.data.amountCents) · [博客作品页](https://fate788.github.io/personal-blog/projects/apiregression/index.html)
 
 ![接口回归验收台实屏](docs/preview.webp)
 
 ## 体验一次发布验收
 
-1. 用订单服务 `1.8.0` 对照 `1.8.1-rc.1`。打开订单详情用例，查看两边同为 HTTP 200 时，`$.data.amountCents` 为什么从数值变成了字符串，以及它会影响哪里。
-2. 切换到修订后的 `1.8.1-rc.2` 并重新运行。确认必须保留的契约都通过，新增字段仍有记录。
-3. 导出报告，复查同一字段在基线版和候选版中的具体值。
+1. 用订单服务 `1.8.0` 对照 `1.8.1-rc.1`。筛出阻断项，也可以搜「查询订单详情」或接口路径。打开金额断言，两版虽都返回 HTTP 200，`$.data.amountCents` 的实际值却从数字变成了字符串。
+2. 对照两版证据值和原始响应。复制当前用例链接，可重新打开对应候选版、用例和断言。
+3. 切到修订版 `1.8.1-rc.2` 重跑并导出报告，检查放行结论和仍需记录的兼容变化。
 
 ## 启动与命令行验收
 

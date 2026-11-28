@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171525">
+  <meta name="theme-color" content="#171d28">
   <meta name="description" content="对照两版订单接口，核对状态码、字段类型和业务值，生成发布验收报告。">
   <title>接口回归验收台</title>
   <link rel="icon" href="data:,">
@@ -15,24 +15,28 @@
   <header class="site-header">
     <div class="shell mast">
       <a class="identity" href="./index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>接口回归验收台</span></a>
+      <p class="product-area" id="product-area">订单接口</p>
       <p id="execution-label" class="execution-label" hidden></p>
     </div>
   </header>
   <main class="shell desk" id="app">
     <header class="desk-heading">
-      <div><p class="product-area" id="product-area">订单接口</p><h1 id="run-heading" tabindex="-1">发布验收</h1></div>
-      <div class="desk-actions">
-        <button class="button export-button" type="button" id="export-report" disabled>导出报告<span aria-hidden="true">↓</span></button>
-        <button class="button run-button" type="button" id="run-suite"><span class="play-mark" aria-hidden="true"></span>运行验收</button>
-      </div>
+      <h1 id="run-heading" tabindex="-1">发布验收</h1>
+      <p id="suite-title"></p>
     </header>
     <section class="release-box" aria-label="对照版本">
       <div id="baseline-version" class="baseline-version"></div>
+      <span class="release-arrow" aria-hidden="true">→</span>
       <div id="candidate-version" class="candidate-version"></div>
+      <div class="desk-actions">
+        <button class="button export-button" type="button" id="export-report" disabled>导出报告 <span aria-hidden="true">↓</span></button>
+        <button class="button run-button" type="button" id="run-suite"><span class="play-mark" aria-hidden="true"></span>运行验收</button>
+      </div>
     </section>
     <section id="run-summary" class="run-summary" aria-live="polite" aria-atomic="true"><p class="loading">正在准备验收用例…</p></section>
     <div id="workspace" class="workspace" hidden>
       <section class="case-panel" aria-labelledby="case-list-heading"><div class="case-head"><h2 id="case-list-heading">验收用例</h2><span class="case-amount" id="case-amount"></span></div>
+        <div class="case-search"><label class="visually-hidden" for="case-query">搜索验收用例</label><span class="search-mark" aria-hidden="true"></span><input type="search" id="case-query" placeholder="搜索用例、方法或路径" maxlength="100" autocomplete="off"><button class="clear-search" type="button" data-clear-search aria-label="清除搜索" hidden>×</button></div>
         <div class="case-filters" id="case-filters" aria-label="筛选用例">
           <button type="button" data-filter="all" aria-pressed="true">全部</button>
           <button type="button" data-filter="blocked" aria-pressed="false">阻断</button>
