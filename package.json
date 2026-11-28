@@ -1,0 +1,13 @@
+{
+  "name": "api-regression-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "gate": "node scripts/gate.mjs",
+    "build:demo": "node portable/build.mjs"
+  }
+}

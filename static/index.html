@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171525">
+  <meta name="description" content="对照两版订单接口，核对状态码、字段类型和业务值，生成发布验收报告。">
+  <title>接口回归验收台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#run-heading">跳到验收工作区</a>
+  <header class="site-header">
+    <div class="shell mast">
+      <a class="identity" href="./index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>接口回归验收台</span></a>
+      <p id="execution-label" class="execution-label" hidden></p>
+    </div>
+  </header>
+  <main class="shell desk" id="app">
+    <header class="desk-heading">
+      <div><p class="product-area" id="product-area">订单接口</p><h1 id="run-heading" tabindex="-1">发布验收</h1></div>
+      <div class="desk-actions">
+        <button class="button export-button" type="button" id="export-report" disabled>导出报告<span aria-hidden="true">↓</span></button>
+        <button class="button run-button" type="button" id="run-suite"><span class="play-mark" aria-hidden="true"></span>运行验收</button>
+      </div>
+    </header>
+    <section class="release-box" aria-label="对照版本">
+      <div id="baseline-version" class="baseline-version"></div>
+      <div id="candidate-version" class="candidate-version"></div>
+    </section>
+    <section id="run-summary" class="run-summary" aria-live="polite" aria-atomic="true"><p class="loading">正在准备验收用例…</p></section>
+    <div id="workspace" class="workspace" hidden>
+      <section class="case-panel" aria-labelledby="case-list-heading"><div class="case-head"><h2 id="case-list-heading">验收用例</h2><span class="case-amount" id="case-amount"></span></div>
+        <div class="case-filters" id="case-filters" aria-label="筛选用例">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="blocked" aria-pressed="false">阻断</button>
+          <button type="button" data-filter="passed" aria-pressed="false">通过</button>
+        </div>
+        <div id="case-list"></div></section>
+      <section id="case-detail" class="case-detail" aria-label="用例详情"></section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell"><p>订单 API · 发布验收</p><p>样例请求与响应数据</p></div></footer>
+  <noscript><p class="shell loading">请启用 JavaScript 以运行验收。</p></noscript>
+</body>
+</html>

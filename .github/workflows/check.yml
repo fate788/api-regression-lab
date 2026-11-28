@@ -1,0 +1,17 @@
+name: Verify API regression lab
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run build:demo
+      - run: node scripts/gate.mjs --candidate candidate-b > report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-regression-report
+          path: report.json
